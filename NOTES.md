@@ -1,0 +1,176 @@
+# Task 2 — Breaking the Service
+
+## (a) GET /students/NOPE
+
+Command:
+
+Result:
+
+Server error:
+
+## (b) POST /students with body 5
+
+Command:
+
+Result:
+
+Server error:
+
+## (c) Mark with score "abc"
+
+### Create student S1
+
+Command:
+
+Result:
+
+### Create assessment A1
+
+Command:
+
+Result:
+
+### POST mark with score "abc"
+
+Command:
+
+Result:
+
+Server error:
+
+### GET /students/S1
+
+Command:
+
+Result:
+
+Server error:
+
+## (d) Assessment total "0"
+
+Command:
+
+Result:
+
+Server error:
+
+### GET /report
+
+Command:
+
+Result:
+
+Server error:
+
+Why gradebook.json was deleted:
+
+## (e) Mark for non-existent assessment
+
+Command:
+
+Result:
+
+Server error:
+
+Why gradebook.json was deleted again:
+
+## Ruff Check
+
+Command:
+
+Result:
+
+### Bare except lines
+## (b) POST /students with body 5
+
+Command:
+curl.exe -i -X POST http://localhost:8000/students -H "Content-Type: application/json" --data "5"
+
+Result:
+No HTTP response. curl reported:
+curl: (52) Empty reply from server
+
+Server error:
+Check the server terminal for the error/traceback caused by the invalid JSON body.
+## (c) Mark with score "abc"
+
+### Create student S1
+
+Command:
+curl.exe -i -X POST http://localhost:8000/students -H "Content-Type: application/json" --data-binary "@student.json"
+
+Result:
+HTTP 200 OK
+{"error": "exists"}
+
+S1 already existed in gradebook.json.
+
+### Create assessment A1
+
+Command:
+curl.exe -i -X POST http://localhost:8000/assessments -H "Content-Type: application/json" --data-binary "@assessment.json"
+
+Result:
+HTTP 200 OK
+{"id": "A1", "title": "Test", "weight": "100", "total": "100"}
+
+### POST mark with score "abc"
+
+Command:
+curl.exe -i -X POST http://localhost:8000/marks -H "Content-Type: application/json" --data-binary "@mark.json"
+
+Result:
+HTTP 200 OK
+{"error": "student required"}
+
+Server error:
+No server crash/error was observed.
+
+### GET /students/S1
+
+Command:
+curl.exe -i http://localhost:8000/students/S1
+
+Result:
+HTTP 200 OK
+{"id": "S1", "name": "Sara Ilyas", "joined": "2026-10-06 18:40:56.373157", "percentage": "0"} 
+## (d) Assessment with total 0
+
+Deleted gradebook.json and restarted the service to reset the stored data.
+
+Created student S1.
+
+Created assessment A0 with:
+total = "0"
+
+Added a mark:
+student = S1
+assessment = A0
+score = "50"
+
+Command:
+curl.exe -i http://localhost:8000/report
+
+Result:
+curl: (52) Empty reply from server
+
+Server error:
+ZeroDivisionError: division by zero
+
+The error occurred because pct() divides the score by the assessment total, and the total was 0.
+## (e) Mark for non-existent assessment
+
+Deleted gradebook.json and restarted the service.
+
+Re-created student S1 because deleting the file cleared the stored data.
+
+Posted a mark for assessment NOPE, which does not exist.
+
+Command:
+curl.exe -i -X POST http://localhost:8000/marks -H "Content-Type: application/json" --data-binary "@mark_missing.json"
+
+Result:
+HTTP/1.0 200 OK
+{"ok": true}
+
+The service incorrectly accepted the mark because it checks whether the student exists but does not check whether the assessment exists. 
