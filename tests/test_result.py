@@ -1,4 +1,3 @@
-
 from result import letter, passed
 
 

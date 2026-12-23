@@ -1,3 +1,5 @@
+PASS_MARK = 50
+
 
 def letter(percentage):
     """Return the letter grade for a percentage."""
@@ -5,7 +7,11 @@ def letter(percentage):
         return "A"
     elif percentage >= 65:
         return "B"
-    elif percentage >= 50:
+    elif percentage >= PASS_MARK:
         return "C"
     else:
         return "F"
+
+
+def passed(percentage):
+    return percentage >= PASS_MARK
