@@ -19,3 +19,7 @@ def passed(percentage):
 def add_bonus(percentage, bonus):
     """Add bonus points without exceeding 100."""
     return min(percentage + bonus, 100)
+
+def add_bonus(percentage, bonus):
+    """Add bonus points without exceeding 100."""
+    return min(percentage + bonus, 100)
