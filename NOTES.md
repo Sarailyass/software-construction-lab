@@ -180,3 +180,6 @@ The service incorrectly accepted the mark because it checks whether the student 
 Bug	Cause	Fix	Test
 Bug A – Trailing slash	Student endpoint does not correctly handle /students/S1/
 >>>>>>> 9d8fc4c (Add bonus function with tests)
+
+## Task 4: Git Bisect
+First bad commit: 5a4b3f4839c84fec1e968a9241aead5472eed064 - Tidy can_sit_exam
