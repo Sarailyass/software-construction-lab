@@ -2,7 +2,7 @@ PASS_MARK = 50
 
 
 def letter(percentage):
-    """Grade a percentage from 0 to 100."""
+    """Return the letter grade for a percentage."""
     if percentage >= 80:
         return "A"
     elif percentage >= 65:
