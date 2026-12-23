@@ -174,4 +174,9 @@ HTTP/1.0 200 OK
 {"ok": true}
 
 The service incorrectly accepted the mark because it checks whether the student exists but does not check whether the assessment exists. 
+<<<<<<< HEAD
 # Lab 10 notes
+=======
+Bug	Cause	Fix	Test
+Bug A – Trailing slash	Student endpoint does not correctly handle /students/S1/
+>>>>>>> 9d8fc4c (Add bonus function with tests)

@@ -15,3 +15,7 @@ def letter(percentage):
 
 def passed(percentage):
     return percentage >= PASS_MARK
+
+def add_bonus(percentage, bonus):
+    """Add bonus points without exceeding 100."""
+    return min(percentage + bonus, 100)

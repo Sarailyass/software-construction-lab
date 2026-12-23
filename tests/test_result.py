@@ -18,3 +18,10 @@ def test_passed():
     assert passed(50) is True
     assert passed(80) is True
     assert passed(49) is False
+
+    from result import add_bonus
+
+def test_add_bonus():
+    assert add_bonus(80, 10) == 90
+    assert add_bonus(95, 10) == 100
+    assert add_bonus(40, 5) == 45
