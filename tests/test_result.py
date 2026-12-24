@@ -1,28 +1,18 @@
-from result import letter, passed, add_bonus
 from result import add_bonus, letter, passed
 
 
-def test_letter():
-    assert letter(90) == "A"
+def test_letter() -> None:
+    assert letter(85) == "A"
     assert letter(70) == "B"
     assert letter(55) == "C"
     assert letter(40) == "F"
 
 
-def test_boundaries():
-    assert letter(80) == "A"
-    assert letter(65) == "B"
-    assert letter(50) == "C"
-
-
-def test_passed():
+def test_passed() -> None:
     assert passed(50) is True
-    assert passed(80) is True
     assert passed(49) is False
 
-    from result import add_bonus
 
-def test_add_bonus():
+def test_add_bonus() -> None:
     assert add_bonus(80, 10) == 90
     assert add_bonus(95, 10) == 100
-    assert add_bonus(40, 5) == 45

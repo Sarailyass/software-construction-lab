@@ -183,3 +183,17 @@ Bug A – Trailing slash	Student endpoint does not correctly handle /students/S1
 
 ## Task 4: Git Bisect
 First bad commit: 5a4b3f4839c84fec1e968a9241aead5472eed064 - Tidy can_sit_exam
+
+# Task 6: Git Concepts and Code Review
+
+## (a) How is merge different from rebase?
+
+Merge combines changes from two branches and creates a merge commit when needed. Rebase moves commits onto another base commit, creating a cleaner, linear history with new commit hashes.
+
+## (b) Why must you not rebase pushed commits?
+
+Rebasing changes commit history and creates new commit hashes. If commits have already been pushed and shared, rebasing can cause conflicts and disrupt other developers who depend on the original history.
+
+## (c) Why did the given ranking.py test pass although the code had problems?
+
+The original test checked only normal input. It did not test edge cases such as zero marks, an empty class, or repeated calls to honour_list(). Therefore, the bugs remained undetected even though the test passed.
