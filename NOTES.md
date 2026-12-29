@@ -197,3 +197,10 @@ Rebasing changes commit history and creates new commit hashes. If commits have a
 ## (c) Why did the given ranking.py test pass although the code had problems?
 
 The original test checked only normal input. It did not test edge cases such as zero marks, an empty class, or repeated calls to honour_list(). Therefore, the bugs remained undetected even though the test passed.
+
+# Lab 11 notes
+
+Python version: Python 3.14.7
+pytest version: pytest 9.2.0
+
+A classmate who installs `pytest` next month may get a different version because `pip install pytest` has no pin and always downloads the latest release available on PyPI at install time (along with newer versions of its transitive dependencies).
