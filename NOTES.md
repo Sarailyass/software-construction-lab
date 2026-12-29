@@ -271,3 +271,17 @@ Your existing working folder can hide missing dependencies, uncommitted files, c
 - Run name: `Lab 12 Task 1: add initial CI workflow and AI usage section` (workflow `CI`, run ID `52564547664`)
 - Result: `success`
 - Duration: `28s` total (`checks` job took `17s`; `pip install -r requirements.txt` took `8s`)
+
+## Task 2: Quality Gates
+- Run ID `52565569033` passed (`16s` job): `pytest`, `ruff check .`, and `mypy lock.py result.py attendance.py ranking.py tests` all green.
+
+## Task 3: A Red Build
+- Failed run on branch `bad` (`2235b0e`, run ID `52566690714`):
+  - Failed step: `Run ruff check .`
+  - Error lines:
+    - `I001 [*] Import block is un-sorted or un-formatted` (`result.py:1:1`)
+    - ``F401 [*] `os` imported but unused`` (`result.py:1:8`)
+  - Earlier steps that passed: `Set up job`, `actions/checkout@v4`, `actions/setup-python@v5`, `python -m pip install -r requirements.txt`, `python -m pip install -e . --no-deps`, and `python -m pytest`.
+  - `mypy` was skipped because GitHub Actions stops a job at the first failing step.
+  - Why the job is red anyway: every quality gate step in the job must pass; one red gate fails the entire job so bad code cannot be merged.
+- Fixed in `c6767f0` by removing the unused `import os` from `result.py` and pushing `bad` again.
