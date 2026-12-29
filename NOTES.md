@@ -204,3 +204,52 @@ Python version: Python 3.14.7
 pytest version: pytest 9.2.0
 
 A classmate who installs `pytest` next month may get a different version because `pip install pytest` has no pin and always downloads the latest release available on PyPI at install time (along with newer versions of its transitive dependencies).
+
+## Task 3: Locked Dependencies
+
+Requested packages in `[project.optional-dependencies].dev`:
+- `pytest` (`pytest==9.2.0`)
+- `ruff` (`ruff==0.17.8`)
+- `mypy` (`mypy==2.5.0`)
+- `build` (`build==1.6.1`)
+
+Two transitive packages in `requirements.txt` that were not requested directly:
+- `pluggy` (`pluggy==1.7.0`, required by `pytest`)
+- `iniconfig` (`iniconfig==2.3.1`, required by `pytest`)
+
+## Task 4: Rebuild and Drift
+
+Rebuilding `.venv` from `requirements.txt` and running `python lock.py` produced an empty `git diff requirements.txt`.
+
+After installing `pytest==8.0.0` and running `python lock.py`, `git diff requirements.txt` showed:
+
+```diff
+-pytest==9.2.0
++pytest==8.0.0
+```
+
+After running `git checkout requirements.txt`, `python -m pip install -r requirements.txt`, and `python lock.py`, `git diff requirements.txt` was empty again.
+
+## Task 5: Wheel Contents
+
+Built artifacts in `dist/`:
+- `gradebook_service-0.1.0-py3-none-any.whl`
+- `gradebook_service-0.1.0.tar.gz`
+
+Files inside `gradebook_service-0.1.0-py3-none-any.whl`:
+- `attendance.py`
+- `ranking.py`
+- `result.py`
+- `gradebook_service-0.1.0.dist-info/METADATA`
+- `gradebook_service-0.1.0.dist-info/WHEEL`
+- `gradebook_service-0.1.0.dist-info/top_level.txt`
+- `gradebook_service-0.1.0.dist-info/RECORD`
+
+Project files not inside the wheel:
+- Tests and other folders: `tests/`, `test/`, `src/`, `gradebook-service/`
+- Config, locking, and tooling files: `lock.py`, `requirements.txt`, `pyproject.toml`, `pytest.ini`, `ruff.toml`, `.gitignore`, `.gitattributes`
+- Docs and data files: `README.md`, `NOTES.md`, `AI-USAGE.md`, `REVIEW.md`, `assessment.json`, `assessment0.json`, `mark.json`, `mark0.json`, `mark_missing.json`, `student.json`
+
+Verification in `..\wheel-test`: `result.letter(70)` printed `B`.
+
+Note: `export.py` is located inside the separate nested `gradebook-service/` Lab 9 repository (excluded by `ruff.toml`), so `py-modules` in `pyproject.toml` lists `["result", "attendance", "ranking"]`.
