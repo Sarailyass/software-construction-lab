@@ -1,5 +1,7 @@
 # gradebook-service
 
+![CI](https://github.com/Sarailyass/software-construction-lab/actions/workflows/ci.yml/badge.svg)
+
 Student gradebook service for the Software Construction & Development lab.
 
 ## Setup
