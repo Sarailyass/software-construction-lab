@@ -264,3 +264,10 @@ Use **version ranges** (for example `pytest>=8`) in `pyproject.toml` to declare 
 
 ### (c) Why test the setup steps on a fresh copy?
 Your existing working folder can hide missing dependencies, uncommitted files, cached artifacts, or already-installed packages that make the steps appear to work only on your machine. Testing on a fresh `git clone` proves that a teammate or server starting only from what is in the repository can follow `README.md` and run the tests successfully.
+
+# Lab 12 notes
+
+## Task 1: First Workflow
+- Run name: `Lab 12 Task 1: add initial CI workflow and AI usage section` (workflow `CI`, run ID `52564547664`)
+- Result: `success`
+- Duration: `28s` total (`checks` job took `17s`; `pip install -r requirements.txt` took `8s`)
