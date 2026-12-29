@@ -285,3 +285,27 @@ Your existing working folder can hide missing dependencies, uncommitted files, c
   - `mypy` was skipped because GitHub Actions stops a job at the first failing step.
   - Why the job is red anyway: every quality gate step in the job must pass; one red gate fails the entire job so bad code cannot be merged.
 - Fixed in `c6767f0` by removing the unused `import os` from `result.py` and pushing `bad` again.
+- Fix run ID `52567901473` turned green (`success`).
+
+## Task 4: Matrix
+- Run ID `52569008356` (`b5f6f06`) ran all 3 matrix jobs and all passed:
+  - `checks (3.11)`: `success` (`16s`)
+  - `checks (3.12)`: `success` (`18s`)
+  - `checks (3.13)`: `success` (`16s`)
+
+## Task 5: Caching and Badge
+- Added `cache: pip` under `actions/setup-python@v5` and the CI status badge to `README.md`.
+- Time of `python -m pip install -r requirements.txt`:
+  - First run with `cache: pip` (run ID `52572717397`, `9380e49`): `3.11` = `5s`, `3.12` = `5s`, `3.13` = `6s`
+  - Second run (`Run CI again`, run ID `52573141624`, `bf35c79`): `3.11` = `4s`, `3.12` = `4s`, `3.13` = `6s`
+
+## Task 6: Lab 12 Questions
+
+### (a) What is a quality gate?
+A quality gate is an automated check (such as `pytest`, `ruff check .`, or `mypy`) that must pass before code is accepted or merged. If a gate fails (turns red), it blocks merging until the issue is fixed.
+
+### (b) What can a matrix find that one Python version cannot?
+A matrix can catch version-specific bugs, syntax incompatibilities, deprecated/removed standard library features, or dependency wheels that fail to install on older or newer Python releases (for example, code that works on 3.12 but breaks on 3.11 or 3.13).
+
+### (c) Why protect `main`?
+Protecting `main` ensures no one (including admins) can push broken code directly or merge a pull request whose required checks are failing. Every change must go through a pull request and pass CI first, keeping `main` always in a working, deployable state.
