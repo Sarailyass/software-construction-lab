@@ -253,3 +253,14 @@ Project files not inside the wheel:
 Verification in `..\wheel-test`: `result.letter(70)` printed `B`.
 
 Note: `export.py` is located inside the separate nested `gradebook-service/` Lab 9 repository (excluded by `ruff.toml`), so `py-modules` in `pyproject.toml` lists `["result", "attendance", "ranking"]`.
+
+## Task 6: Lab 11 Questions
+
+### (a) Range or pin — when do you use each?
+Use **version ranges** (for example `pytest>=8`) in `pyproject.toml` to declare what versions the project is compatible with and accepts. Use **exact pins** (for example `pytest==9.2.0`) in the lockfile (`requirements.txt`) to record the exact versions of every direct and transitive package so anyone rebuilding the environment gets the same result every time.
+
+### (b) Why is `requirements.txt` committed but `.venv` is not?
+`requirements.txt` is a small, readable text file that lets Git track exact package versions and diffs across teammates and machines. `.venv` is a large, machine-specific folder containing installed binaries and paths tied to one computer and OS, and it can always be recreated from `requirements.txt`.
+
+### (c) Why test the setup steps on a fresh copy?
+Your existing working folder can hide missing dependencies, uncommitted files, cached artifacts, or already-installed packages that make the steps appear to work only on your machine. Testing on a fresh `git clone` proves that a teammate or server starting only from what is in the repository can follow `README.md` and run the tests successfully.
